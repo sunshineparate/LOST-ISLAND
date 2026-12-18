@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+
+# Vite
+.vite/
+
+# OS files
+.DS_Store
+Thumbs.db
