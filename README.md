@@ -3,7 +3,7 @@
 A 2D top-down tropical survival adventure prototype built with Phaser 3, JavaScript, HTML, and CSS.
 
 ## Play online
-The game is deployed on Render. See the [Deployment](#deployment-on-render) section below.
+Live on GitHub Pages: **https://sunshineparate.github.io/LOST-ISLAND/** · Render setup below.
 
 ## What's included in Phase 3
 - Persistent inventory — wood, stone, and berries are saved in your browser and restored when you return.
@@ -31,11 +31,16 @@ The game is deployed on Render. See the [Deployment](#deployment-on-render) sect
 - E: collect the nearest resource
 - Use the character selector above the game and click **Apply character** to change survivor.
 
+## Play online — GitHub Pages
+The game is live at **https://sunshineparate.github.io/LOST-ISLAND/**
+
+To redeploy after changes: `npm run build`, then push the contents of `dist/` to the `gh-pages` branch.
+
 ## Deployment on Render
-The repo includes a `Dockerfile` that builds the Vite app and serves it with nginx on the port Render provides (`$PORT`).
+The repo also includes a `Dockerfile` that builds the Vite app and serves it with nginx on the port Render provides (`$PORT`).
 
 1. Push this repository to GitHub.
-2. On [render.com](https://render.com), create a **Web Service** and connect the repo.
+2. On [render.com](https://render.com), create a **Web Service** and connect the repo (`sunshineparate/LOST-ISLAND`).
 3. Render auto-detects the Dockerfile — leave the runtime as **Docker**, pick an instance type (Free works), and deploy.
 4. Your game will be live at `https://<your-service>.onrender.com`.
 
