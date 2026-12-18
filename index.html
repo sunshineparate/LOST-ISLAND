@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LOST ISLAND</title>
+    <script type="module" crossorigin src="./assets/index-CRAth0rj.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D2BAxk3z.css">
+  </head>
+  <body>
+    <main id="game-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SURVIVAL ADVENTURE</p>
+          <h1>LOST <span>ISLAND</span></h1>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <small>WOOD</small><strong id="wood">0</strong>
+          </div>
+          <div class="stat">
+            <small>STONE</small><strong id="stone">0</strong>
+          </div>
+          <div class="stat">
+            <small>BERRIES</small><strong id="berries">0</strong>
+          </div>
+          <div class="stat stat-total">
+            <small>TOTAL</small><strong id="total">0</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="character-panel">
+        <div class="character-info">
+          <p class="eyebrow">YOUR SURVIVOR</p>
+          <h2 id="character-name">Maya</h2>
+          <span id="character-role" class="role-pill">EXPLORER</span>
+          <span id="character-bonus" class="bonus-pill"></span>
+        </div>
+        <label for="character-select">Choose character</label>
+        <select id="character-select">
+          <option value="explorer">Maya · Explorer</option>
+          <option value="builder">Kai · Builder</option>
+          <option value="hunter">Rin · Hunter</option>
+          <option value="medic">Noah · Medic</option>
+        </select>
+        <button id="apply-character" type="button">Apply character</button>
+        <button id="reset-inventory" type="button" class="reset-btn">
+          Reset inventory
+        </button>
+        <span class="selection-note"
+          >Changing character reloads the island.</span
+        >
+      </section>
+
+      <section class="game-frame">
+        <div id="game"></div>
+        <div class="help">
+          <span><kbd>W A S D</kbd> / <kbd>↑ ↓ ← →</kbd> Move</span>
+          <span><kbd>E</kbd> Collect nearby resources</span>
+        </div>
+      </section>
+      <footer>
+        <span id="message">Explore the island and collect resources.</span>
+        <span class="phase">PHASE 3 · INVENTORY &amp; RESOURCES</span>
+      </footer>
+    </main>
+    <script>
+      const select = document.querySelector("#character-select");
+      select.value = localStorage.getItem("lostIslandCharacter") || "explorer";
+      document
+        .querySelector("#apply-character")
+        .addEventListener("click", () => {
+          localStorage.setItem("lostIslandCharacter", select.value);
+          window.location.reload();
+        });
+      const resetButton = document.querySelector("#reset-inventory");
+      resetButton.addEventListener("click", () => {
+        localStorage.removeItem("lostIslandInventory");
+        localStorage.removeItem("lostIslandTotalGathered");
+        window.location.reload();
+      });
+      const labels = {
+        explorer: ["Maya", "EXPLORER"],
+        builder: ["Kai", "BUILDER"],
+        hunter: ["Rin", "HUNTER"],
+        medic: ["Noah", "MEDIC"],
+      };
+      const bonuses = {
+        explorer: "+8% speed",
+        builder: "2× wood & stone",
+        hunter: "2× berries · wider reach",
+        medic: "+50% everything",
+      };
+      const updateLabel = () => {
+        document.querySelector("#character-name").textContent =
+          labels[select.value][0];
+        document.querySelector("#character-role").textContent =
+          labels[select.value][1];
+        document.querySelector("#character-bonus").textContent =
+          bonuses[select.value];
+      };
+      select.addEventListener("change", updateLabel);
+      updateLabel();
+    </script>
+  </body>
+</html>
